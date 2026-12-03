@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueShop | بلو شاپ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>💎 BlueShop</h2>
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#products">محصولات</a>
+    <a href="#contact">ارتباط با ما</a>
+    <button onclick="openAdmin()">مدیریت</button>
+    <button onclick="toggleCart()">🛒 سبد خرید <span id="cartCount">۰</span></button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>به بلوشاپ خوش آمدید 💙</h1>
+  <p>زیبایی در جزئیات است...</p>
+  <a href="#products" class="main-btn">مشاهده محصولات</a>
+</section>
+
+<section class="products-section" id="products">
+  <h2>محصولات ما</h2>
+
+  <input
+    id="search"
+    placeholder="جستجوی محصول..."
+    oninput="renderProducts()"
+  >
+
+  <div class="filters">
+    <button onclick="setCategory('all')">همه</button>
+    <button onclick="setCategory('bracelet')">دستبند</button>
+    <button onclick="setCategory('necklace')">گردنبند</button>
+    <button onclick="setCategory('charm')">چارم</button>
+    <button onclick="setCategory('keychain')">جاسوئیچی</button>
+    <button onclick="setCategory('candle')">شمع</button>
+    <button onclick="setCategory('pendant')">آویز</button>
+    <button onclick="setCategory('phonecharm')">آویز موبایل</button>
+  </div>
+
+  <div id="productsGrid" class="products-grid"></div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>ارتباط با ما 💙</h2>
+  <p>برای سفارش و ارتباط به کانال بله ما مراجعه کنید.</p>
+  <a
+    href="http://ble.ir/113934"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="main-btn"
+  >
+    ورود به کانال بله
+  </a>
+</section>
+
+<!-- سبد خرید -->
+<div id="cartPanel" class="overlay">
+  <div class="modal">
+    <button class="close" onclick="toggleCart()">✕</button>
+    <h2>سبد خرید 🛒</h2>
+
+    <div id="cartItems"></div>
+
+    <h3 id="cartTotal">مجموع: ۰ تومان</h3>
+
+    <button class="main-btn" onclick="orderNow()">
+      ثبت سفارش
+    </button>
+  </div>
+</div>
+
+<!-- ثبت سفارش -->
+<div id="orderModal" class="overlay">
+  <div class="modal">
+    <button class="close" onclick="closeOrder()">✕</button>
+
+    <h2>ثبت سفارش 💙</h2>
+    <p>برای خرید به این آیدی در بله پیام بدهید 💙</p>
+
+    <h3 class="order-number" dir="ltr">@1393544</h3>
+
+    <a
+      href="https://ble.ir/1393544"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="main-btn"
+    >
+      پیام در بله
+    </a>
+  </div>
+</div>
+
+<!-- پنل مدیریت -->
+<div id="adminModal" class="overlay">
+  <div class="modal admin-modal">
+    <button class="close" onclick="closeAdmin()">✕</button>
+
+    <h2>پنل مدیریت 💎</h2>
+
+    <div id="adminLogin">
+      <input
+        id="adminPassword"
+        type="password"
+        placeholder="رمز مدیریت"
+      >
+
+      <button class="main-btn" onclick="loginAdmin()">ورود</button>
+    </div>
+
+    <div id="adminPanel" hidden>
+      <h3>مدیریت محصولات</h3>
+
+      <input id="productName" placeholder="نام محصول">
+
+      <select id="productCategory">
+        <option value="bracelet">دستبند</option>
+        <option value="necklace">گردنبند</option>
+        <option value="charm">چارم</option>
+        <option value="keychain">جاسوئیچی</option>
+        <option value="candle">شمع</option>
+        <option value="pendant">آویز</option>
+        <option value="phonecharm">آویز موبایل</option>
+      </select>
+
+      <input
+        id="productPrice"
+        type="number"
+        min="0"
+        placeholder="قیمت به تومان"
+      >
+
+      <input
+        id="productImage"
+        type="url"
+        placeholder="لینک عکس محصول"
+      >
+
+      <textarea
+        id="productDescription"
+        placeholder="توضیحات محصول"
+      ></textarea>
+
+      <button class="main-btn" onclick="saveProduct()">
+        ذخیره محصول
+      </button>
+
+      <button onclick="cancelEdit()">لغو ویرایش</button>
+
+      <hr>
+
+      <h3>محصولات ثبت‌شده</h3>
+
+      <input
+        id="adminSearch"
+        placeholder="جستجو در محصولات..."
+        oninput="renderAdminProducts()"
+      >
+
+      <div id="adminProducts"></div>
+
+      <button class="danger" onclick="logoutAdmin()">
+        خروج از مدیریت
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

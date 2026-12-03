@@ -1,0 +1,288 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, sans-serif;
+  background: #f4faff;
+  color: #24445b;
+}
+
+header {
+  background: white;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 12px #c9dce9;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+header h2 {
+  color: #438ebc;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #315d79;
+}
+
+button,
+.main-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 17px;
+  background: #68add6;
+  color: white;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.2s;
+}
+
+button:hover,
+.main-btn:hover {
+  background: #438ebc;
+  transform: translateY(-1px);
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #dff3ff, #b4dcef);
+}
+
+.hero h1 {
+  font-size: 35px;
+  color: #285d7e;
+}
+
+.hero p {
+  margin-bottom: 25px;
+}
+
+.products-section {
+  padding: 55px 7%;
+  text-align: center;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #c7dce9;
+  border-radius: 9px;
+  font-family: inherit;
+  background: white;
+  color: #24445b;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #9acdea;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#search {
+  max-width: 450px;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filters button {
+  background: #dceef8;
+  color: #315d79;
+}
+
+.filters button:hover {
+  background: #68add6;
+  color: white;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 4px 16px #d5e5ef;
+  transition: 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.product-card h3 {
+  color: #438ebc;
+}
+
+.product-card p {
+  line-height: 1.8;
+  color: #61798b;
+}
+
+.product-price {
+  color: #285d7e;
+  font-weight: bold;
+}
+
+.contact {
+  text-align: center;
+  padding: 55px 20px;
+  background: #e2f3fc;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.modal {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.admin-modal {
+  max-width: 550px;
+}
+
+.close {
+  float: left;
+  background: #e7eff5;
+  color: #345;
+  padding: 7px 12px;
+}
+
+.close:hover {
+  background: #d2e3ed;
+}
+
+.order-number {
+  color: #438ebc;
+  direction: ltr;
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+
+.danger {
+  background: #d85e70;
+  margin-top: 15px;
+}
+
+.danger:hover {
+  background: #bd4055;
+}
+
+.admin-item {
+  border: 1px solid #d9e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+  text-align: right;
+}
+
+.admin-item button {
+  margin: 5px;
+}
+
+.admin-item p {
+  color: #61798b;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #d9e8f0;
+  margin: 20px 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 70px 15px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .products-section {
+    padding: 35px 5%;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .product-card img {
+    height: 160px;
+  }
+}
